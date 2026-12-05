@@ -1,0 +1,380 @@
+/* =======================================================
+   RESPONSIVE — Comprehensive Mobile, Tablet & Desktop
+   NOTE: ไฟล์นี้ต้อง link เป็นไฟล์สุดท้ายสุด เพื่อให้ override
+   ค่าจากไฟล์อื่นได้ถูกต้องตามลำดับ cascade
+   ======================================================= */
+
+@media (max-width: 1024px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 880px) {
+  .container {
+    padding: 0 20px;
+  }
+  
+  .navbar {
+    padding: 14px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  
+  .nav-links {
+    gap: 10px 18px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* ปุ่มธีมย้ายไปมุมขวาบนข้างโลโก้ ไม่ให้ตกบรรทัดใหม่ */
+  .navbar {
+    position: relative;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 11px;
+    right: 0;
+    margin-left: 0;
+  }
+
+  .nav-link {
+    font-size: 13.5px;
+    padding: 4px 0;
+  }
+  
+  .section-block {
+    padding: 64px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .section-summary {
+    font-size: 16px;
+  }
+
+  /* ข้อความนำ 20px บนจอแคบทำให้บรรทัดสั้นแค่ ~28 ตัวอักษร ตาต้องกระโดดกลับบ่อย */
+  .lead-text {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .section-body {
+    gap: 32px;
+  }
+
+  .problem-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .objectives-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .problem-card .item-label,
+  .obj-title {
+    font-size: 19px;
+  }
+
+  .metrics-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .schematic-header, .schematic-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 44px 0 36px;
+  }
+
+  .hero-header-block {
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .hero-schematic-frame {
+    --chart-pad: 12px;
+    margin: 24px 0 36px;
+  }
+
+  .schematic-milestones {
+    display: none; /* Safely hidden on tiny viewports so text never collides */
+  }
+
+  .schematic-header {
+    padding: 12px 16px;
+  }
+
+  .schematic-canvas {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  /* จอแคบ: เหลือแค่เวลา ไม่งั้นป้ายชนกัน */
+  .schematic-timeline {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .schematic-timeline .t-label {
+    display: none;
+  }
+
+  .schematic-footer {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .schematic-legend {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .vision-block {
+    padding: 22px 18px;
+  }
+
+  .vision-quote {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bom-header {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bom-tabs {
+    width: 100%;
+    display: flex;
+  }
+
+  .bom-calc {
+    padding: 14px 16px;
+  }
+
+  .bom-calc-hint {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .bom-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+
+  .factor-breakdown-card {
+    padding: 16px;
+  }
+
+  .factor-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .roster-table th, .roster-table td {
+    padding: 12px 10px;
+  }
+
+  .spec-table th, .spec-table td {
+    padding: 10px 12px;
+  }
+
+  .bom-table th, .bom-table td {
+    padding: 10px 12px;
+  }
+
+  footer {
+    padding: 40px 0 60px;
+  }
+}
+
+@media (max-width: 880px) {
+  .item-index {
+    font-size: 26px;
+  }
+}
+
+/* =======================================================
+   มือถือ: ตาราง -> การ์ด (ไม่ต้องเลื่อนซ้ายขวาอ่าน)
+   ใช้กับตารางที่มี class .stack-table
+   ชื่อคอลัมน์มาจาก data-label ที่ js/main.js ใส่ให้
+   ======================================================= */
+@media (max-width: 640px) {
+  .stack-table {
+    min-width: 0;
+  }
+
+  /* ซ่อนหัวตารางจากตา แต่ screen reader ยังอ่านได้ */
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+  }
+
+  .stack-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* ---- ตารางเทียบวิธีเดิม / CurveQz ---- */
+  .spec-table-wrapper {
+    overflow: visible;
+  }
+
+  .spec-table tr {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .spec-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .spec-table .spec-dim {
+    font-size: 16px;
+  }
+
+  .stack-table td.spec-dim[data-label]::before {
+    content: none;   /* หัวข้อของการ์ดอยู่แล้ว ไม่ต้องมีป้าย */
+  }
+
+  /* แนวทางของเรา = คำตอบของการ์ด -> ขีดเขียวนำสายตา */
+  .spec-table td:last-child {
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ---- ตารางวัตถุดิบ ---- */
+  .bom-table-container {
+    overflow: visible;
+  }
+
+  .bom-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .bom-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bom-table .bom-name,
+  .bom-table .bom-rule {
+    grid-column: 1 / -1;
+  }
+
+  .bom-table .bom-name {
+    font-size: 17px;
+  }
+
+  .stack-table td.bom-name[data-label]::before {
+    content: none;
+  }
+
+  /* ---- ตารางทีม ---- */
+  .table-responsive {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .roster-table tbody tr {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background-color: var(--surface);
+  }
+
+  .roster-table.stack-table td[data-label]::before {
+    content: none;   /* การ์ดทีมเข้าใจได้เองโดยไม่ต้องมีป้าย */
+  }
+
+  .roster-table .roster-avatar-cell {
+    grid-row: 1 / span 2;
+    width: auto;
+  }
+
+  .roster-table td:nth-child(2),
+  .roster-table td:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .roster-table td:nth-child(4) {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+}
+

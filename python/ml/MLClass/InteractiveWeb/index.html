@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Learning Interactive Learning Hub</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">ML</div>
+        <div>
+          <div class="brand-title">Machine Learning Interactive Hub</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">ศูนย์การเรียนรู้เชิงโต้ตอบ 6 บทเรียนวิชาแมชชีนเลิร์นนิงสำหรับเตรียมสอบ</div>
+        </div>
+        <span class="brand-badge">Comprehensive v2.0</span>
+      </div>
+
+      <!-- 6 Tabs Navigation -->
+      <nav class="tabs-nav" aria-label="Course Tabs">
+        <button class="tab-btn active" data-tab="tab-intro">
+          <span class="tab-num">1</span>
+          <span>บทที่ 1: Intro & LMS</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-concept">
+          <span class="tab-num">2</span>
+          <span>บทที่ 2: Concept Learning</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-tree">
+          <span class="tab-num">3</span>
+          <span>บทที่ 3: Decision Tree</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-knn">
+          <span class="tab-num">4</span>
+          <span>บทที่ 4: k-NN</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-ann">
+          <span class="tab-num">5</span>
+          <span>บทที่ 5: Neural Networks</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-clustering">
+          <span class="tab-num">6</span>
+          <span>บทที่ 6: Clustering</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main>
+
+    <!-- ==========================================
+         TAB 1: INTRODUCTION TO ML & LMS
+         ========================================== -->
+    <section id="tab-intro" class="tab-content active">
+      <div class="intro-banner">
+        <h2>♟️ บทที่ 1: Introduction to Machine Learning & LMS Algorithm</h2>
+        <p>เรียนรู้นิยามของ Machine Learning ตามหลักของ Tom Mitchell (Task T, Performance P, Experience E) พร้อมเจาะลึกกระบวนการออกแบบ 4 ขั้นตอน และการปรับค่าน้ำหนักด้วยกฎ Least Mean Square (LMS)</p>
+      </div>
+
+      <!-- T-P-E Interactive Explorer -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎯 การระบุกรอบโจทย์ Machine Learning: T, P, E (Mitchell's Definition)</div>
+            <div class="card-subtitle">คลิกเลือกกรณีศึกษาเพื่อดูการวิเคราะห์ 3 เสาหลัก Task, Performance, และ Experience</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary t1-tpe-btn" data-tpe="checkers" data-task="checkers">หมากฮอส (Checkers)</button>
+            <button class="btn t1-tpe-btn" data-tpe="handwriting" data-task="handwriting">จดจำลายมือเขียน</button>
+            <button class="btn t1-tpe-btn" data-tpe="driving" data-task="driving">ขับรถยนต์อัตโนมัติ</button>
+            <button class="btn t1-tpe-btn" data-tpe="spam" data-task="spam">กรองอีเมลสแปม</button>
+          </div>
+        </div>
+        <div id="t1-tpe-display">
+          <!-- Dynamic T-P-E Content -->
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Interactive Checkers Board -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">กระดานหมากฮอสจำลอง & ฟังก์ชันประเมิน V'(b)</div>
+              <div class="card-subtitle">ปรับจำนวนเบี้ยแดง (rp) และเบี้ยน้ำเงิน (bp) เพื่อดูคะแนนประเมินสถานะกระดาน</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="t1-add-red">+ แดง</button>
+              <button class="btn" id="t1-sub-red">- แดง</button>
+              <button class="btn btn-primary" id="t1-add-blue">+ น้ำเงิน</button>
+              <button class="btn" id="t1-sub-blue">- น้ำเงิน</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; padding:1rem 0;">
+            <div id="checkers-board" class="checkerboard"></div>
+          </div>
+
+          <div class="grid-3col">
+            <div class="form-group">
+              <label>น้ำหนัก Bias (w₀):</label>
+              <input type="number" id="t1-w0" value="-10" step="0.5">
+            </div>
+            <div class="form-group">
+              <label>น้ำหนักเบี้ยแดง (w₁):</label>
+              <input type="number" id="t1-w1" value="75" step="1">
+            </div>
+            <div class="form-group">
+              <label>น้ำหนักเบี้ยน้ำเงิน (w₂):</label>
+              <input type="number" id="t1-w2" value="-60" step="1">
+            </div>
+          </div>
+
+          <div class="math-box">
+            <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.25rem;">สมการฟังก์ชันประเมิน: V'(b) = w₀ + w₁·x₁ + w₂·x₂</div>
+            <div id="t1-calc-equation" style="font-weight:700;">V'(b) = (-10) + (75 × 2) + (-60 × 2) = 20.00</div>
+          </div>
+
+          <div style="display:flex; gap:1.5rem; font-size:0.9rem; flex-wrap:wrap;">
+            <span>เบี้ยแดง (x₁): <strong id="t1-red-count" style="color:#ef4444;">2</strong></span>
+            <span>เบี้ยน้ำเงิน (x₂): <strong id="t1-blue-count" style="color:#38bdf8;">2</strong></span>
+            <span>คะแนนประเมิน V'(b): <strong id="t1-vhat-val" style="color:#10b981;">20.00</strong></span>
+          </div>
+
+          <div class="callout" style="margin-top:0.75rem;">
+            <strong>ความหมายของคะแนนเป้าหมาย Target V(b):</strong>
+            <br>• <strong>V(b) = +100</strong>: ฝั่งแดงชนะเด็ดขาด
+            <br>• <strong>V(b) = -100</strong>: ฝั่งน้ำเงินชนะเด็ดขาด (แดงแพ้)
+            <br>• <strong>V(b) = 0</strong>: เสมอกัน
+            <br>• <strong>กระดานระหว่างเล่น</strong>: ประมาณค่าโดยใช้ V(Successor(b)) จากการเดินถัดไป
+          </div>
+        </div>
+
+        <!-- LMS Weight Update Step Tracer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">การจำลองการปรับค่าน้ำหนัก LMS ทีละสเต็ป</div>
+              <div class="card-subtitle" id="t1-trace-board">กระดาน b₀ → b₁</div>
+            </div>
+            <span class="brand-badge" id="t1-trace-step">ขั้นตอนที่ 1 / 4</span>
+          </div>
+
+          <div class="callout" id="t1-trace-desc">
+            กำลังโหลดข้อมูลขั้นตอนการเรียนรู้...
+          </div>
+
+          <div class="math-box" id="t1-trace-formula">
+            <!-- Dynamic formula update -->
+          </div>
+
+          <div class="btn-group">
+            <button class="btn" id="t1-btn-prev">◀ สเต็ปก่อนหน้า</button>
+            <button class="btn btn-primary" id="t1-btn-next">สเต็ปถัดไป ▶</button>
+            <button class="btn btn-danger" id="t1-btn-reset">รีเซ็ต</button>
+          </div>
+
+          <div class="table-container">
+            <table id="t1-trace-table">
+              <thead>
+                <tr>
+                  <th>สเต็ป</th>
+                  <th>กระดาน</th>
+                  <th>Error</th>
+                  <th>w₀ (Bias)</th>
+                  <th>w₁ (แดง)</th>
+                  <th>w₂ (น้ำเงิน)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Dynamic rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- LMS Derivation Info Box -->
+          <div class="cheat-sheet-card" style="margin-top:1rem;">
+            <div class="cheat-sheet-header">📐 ที่มาของสูตร LMS (Gradient Descent Derivation)</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.6;">
+              กำหนด Squared Error: \( E = \frac{1}{2} (V_{train}(b) - \hat{V}(b))^2 \)<br>
+              เมื่อทำการหา Gradient เทียบกับน้ำหนัก \( w_i \):
+              \[ \frac{\partial E}{\partial w_i} = -(V_{train}(b) - \hat{V}(b)) \cdot \frac{\partial \hat{V}(b)}{\partial w_i} = - \text{error} \cdot x_i \]
+              ดังนั้น กฎการปรับค่าน้ำหนักแบบ Gradient Descent:
+              \[ w_i \leftarrow w_i - \eta \frac{\partial E}{\partial w_i} = w_i + \eta (V_{train}(b) - \hat{V}(b)) x_i \]
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Quiz Container -->
+      <div id="t1-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: CONCEPT LEARNING
+         ========================================== -->
+    <section id="tab-concept" class="tab-content">
+      <div class="intro-banner">
+        <h2>🔍 บทที่ 2: Concept Learning & Candidate-Elimination</h2>
+        <p>จำลองการขยายขอบเขต S (เฉพาะเจาะจงสุด) และการหดแคบของขอบเขต G (ทั่วไปสุด) พร้อมแสดงสมมติฐานกึ่งกลาง 3 ตัวที่อยู่ใน Version Space และเครื่องมือทดสอบทำนายข้อมูลใหม่</p>
+      </div>
+
+      <!-- Hypothesis Space Size Calculator Card -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧮 การคำนวณขนาดของ Hypothesis Space & Instance Space (EnjoySport)</div>
+            <div class="card-subtitle">วิเคราะห์จำนวนกรณีทั้งหมดจาก 6 คุณลักษณะ: Sky(3), Temp(2), Humid(2), Wind(2), Water(2), Forecast(2)</div>
+          </div>
+        </div>
+        <div id="t2-space-calc-result">
+          <!-- Dynamic Space Calc Result -->
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Candidate Elimination Step Tracer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="t2-step-title">ขั้นตอนที่ 0: กำหนดขอบเขตเริ่มต้น</div>
+              <div class="card-subtitle">ความเคลื่อนไหวของ Version Space ทีละตัวอย่าง</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn" id="t2-btn-prev">◀ สเต็ปก่อนหน้า</button>
+              <button class="btn btn-primary" id="t2-btn-next">สเต็ปถัดไป ▶</button>
+              <button class="btn btn-danger" id="t2-btn-reset">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div>
+            <label>ข้อมูลตัวอย่างที่ป้อนเข้ามาในรอบนี้:</label>
+            <div id="t2-incoming-box" style="margin-top:0.35rem;"></div>
+          </div>
+
+          <div>
+            <label style="color:#a855f7;">ขอบเขตเฉพาะเจาะจงที่สุด (Specific Boundary: S):</label>
+            <div id="t2-s-box" style="margin-top:0.35rem;"></div>
+          </div>
+
+          <div id="t2-middle-container" style="display:none;">
+            <label style="color:#10b981;">สมมติฐานกึ่งกลางใน Version Space (มี 2 เงื่อนไข):</label>
+            <div id="t2-middle-box" style="margin-top:0.35rem;"></div>
+          </div>
+
+          <div>
+            <label style="color:#38bdf8;">ขอบเขตทั่วไปที่สุด (General Boundary: G):</label>
+            <div id="t2-g-box" style="margin-top:0.35rem;"></div>
+          </div>
+
+          <div class="callout" id="t2-explain-box"></div>
+
+          <!-- Inductive Bias Comparison -->
+          <div class="cheat-sheet-card" style="margin-top:1rem;">
+            <div class="cheat-sheet-header">💡 สรุปความต่างสำคัญ: Find-S vs Candidate-Elimination</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.6;">
+              • <strong>Find-S:</strong> เก็บเฉพาะขอบเขตแคบสุด (S) เมินตัวอย่างลบ ไม่บอกว่ายังมีสมมติฐานอื่นที่สอดคล้องหรือไม่<br>
+              • <strong>Candidate-Elimination:</strong> บีบทั้ง S และ G พร้อมกัน ทำให้ได้ <em>Version Space</em> ครบถ้วน สามารถบอกได้เมื่อข้อมูลเกิดข้อขัดแย้ง (Version Space กลายเป็นเซตว่าง)
+            </div>
+          </div>
+        </div>
+
+        <!-- Instance Tester for Final Version Space -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">เครื่องมือทดสอบทำนายข้อมูลใหม่ (Instance Tester)</div>
+              <div class="card-subtitle">เลือกสภาพอากาศเพื่อดูการลงคะแนนของสมมติฐานทั้ง 6 ตัวใน Version Space</div>
+            </div>
+          </div>
+
+          <div class="grid-2col-even">
+            <div class="form-group">
+              <label>1. ท้องฟ้า (Sky):</label>
+              <select id="t2-test-sky">
+                <option value="Sunny">Sunny (แดดออก)</option>
+                <option value="Cloudy">Cloudy (มีเมฆมาก)</option>
+                <option value="Rainy">Rainy (ฝนตก)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>2. อุณหภูมิ (AirTemp):</label>
+              <select id="t2-test-temp">
+                <option value="Warm">Warm (อุ่น)</option>
+                <option value="Cold">Cold (เย็น)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>3. ความชื้น (Humidity):</label>
+              <select id="t2-test-humid">
+                <option value="Normal">Normal (ปกติ)</option>
+                <option value="High">High (สูง)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>4. แรงลม (Wind):</label>
+              <select id="t2-test-wind">
+                <option value="Strong">Strong (ลมแรง)</option>
+                <option value="Weak">Weak (ลมอ่อน)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>5. อุณหภูมิน้ำ (Water):</label>
+              <select id="t2-test-water">
+                <option value="Warm">Warm (อุ่น)</option>
+                <option value="Cool">Cool (เย็น)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>6. พยากรณ์ (Forecast):</label>
+              <select id="t2-test-forecast">
+                <option value="Same">Same (เหมือนเดิม)</option>
+                <option value="Change">Change (เปลี่ยนแปลง)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="t2-test-result" style="margin-top:0.5rem;"></div>
+
+          <div>
+            <label>ผลการโหวตของสมมติฐานแต่ละตัวใน Version Space:</label>
+            <div id="t2-test-votes" style="background:#090d16; border:1px solid #334155; border-radius:6px; padding:0.6rem; margin-top:0.35rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Quiz Container -->
+      <div id="t2-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: DECISION TREES (ID3)
+         ========================================== -->
+    <section id="tab-tree" class="tab-content">
+      <div class="intro-banner">
+        <h2>🌳 บทที่ 3: Decision Trees & ID3 Algorithm</h2>
+        <p>คำนวณเอนโทรปี (Entropy) และสารสนเทศที่ได้รับ (Information Gain) แบบสดๆ พร้อมดูโครงสร้างต้นไม้ตัดสินใจ PlayTennis การตัดกิ่งลด Overfitting (Reduced-Error Pruning) และการหาจุดตัดค่าต่อเนื่อง</p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Interactive Entropy Calculator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">เครื่องคำนวณเอนโทรปี (Entropy Interactive Calculator)</div>
+              <div class="card-subtitle">ปรับจำนวนตัวอย่างบวกและลบเพื่อสังเกตการเปลี่ยนแปลงบนกราฟระฆังคว่ำ</div>
+            </div>
+            <div style="font-size:1.1rem; color:#38bdf8; font-weight:700;">
+              Entropy = <span id="t3-entropy-val">0.940</span> bits
+            </div>
+          </div>
+
+          <div class="canvas-container" style="height:180px;">
+            <canvas id="t3-entropy-canvas" width="480" height="180"></canvas>
+          </div>
+
+          <div class="grid-2col-even">
+            <div class="form-group">
+              <label>จำนวนตัวอย่างบวก (p₊): <span id="t3-pos-val" style="color:#10b981; font-weight:700;">9</span></label>
+              <input type="range" id="t3-pos-count" min="0" max="20" value="9">
+            </div>
+            <div class="form-group">
+              <label>จำนวนตัวอย่างลบ (p₋): <span id="t3-neg-val" style="color:#ef4444; font-weight:700;">5</span></label>
+              <input type="range" id="t3-neg-count" min="0" max="20" value="5">
+            </div>
+          </div>
+
+          <div class="math-box" id="t3-entropy-equation">
+            Entropy = - (9/14) log₂(0.64) - (5/14) log₂(0.36) = 0.940 bits
+          </div>
+        </div>
+
+        <!-- Information Gain Ranking on PlayTennis -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">การเปรียบเทียบ Information Gain บน PlayTennis Dataset</div>
+              <div class="card-subtitle">ID3 เลือกคุณลักษณะที่มีค่า Gain สูงสุดเป็นโหนดแบ่ง</div>
+            </div>
+          </div>
+
+          <div id="t3-gain-bars"></div>
+
+          <!-- Step by Step Gain Calculation Breakdown -->
+          <div style="margin-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <span class="card-title" style="font-size:0.95rem;">🔬 ดูการแจกแจงค่า Gain แต่ละคุณลักษณะ:</span>
+              <select id="t3-gain-attr-select" style="max-width:200px;">
+                <option value="outlook">Outlook (0.246)</option>
+                <option value="humidity">Humidity (0.151)</option>
+                <option value="wind">Wind (0.048)</option>
+                <option value="temp">Temperature (0.029)</option>
+              </select>
+            </div>
+            <div id="t3-gain-step-result"></div>
+          </div>
+
+          <!-- Interactive PlayTennis Decision Tree Diagram -->
+          <div style="margin-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.75rem;">
+            <div class="card-title" style="font-size:0.95rem; margin-bottom:0.5rem;">โครงสร้างต้นไม้ตัดสินใจ PlayTennis (คลิกที่โหนดเพื่อดูรายละเอียด)</div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; background:#090d16; padding:0.85rem; border-radius:8px; border:1px solid #334155;">
+              <div class="tree-node-interactive" data-node="root" style="background:#1e293b; border:2px solid #38bdf8; border-radius:6px; padding:0.35rem 0.85rem; cursor:pointer; font-weight:700; color:#38bdf8;">
+                [โหนดราก: Outlook]
+              </div>
+              <div style="display:flex; justify-content:space-around; width:100%; gap:0.5rem;">
+                <div style="text-align:center; flex:1;">
+                  <div style="font-size:0.75rem; color:#94a3b8;">Sunny ➔</div>
+                  <div class="tree-node-interactive" data-node="sunny" style="background:#1e293b; border:1px solid #334155; border-radius:6px; padding:0.25rem 0.5rem; cursor:pointer; font-size:0.8rem; margin-top:0.25rem;">
+                    [Humidity]
+                  </div>
+                  <div style="font-size:0.7rem; color:#ef4444; margin-top:0.2rem;">High: No / Norm: Yes</div>
+                </div>
+                <div style="text-align:center; flex:1;">
+                  <div style="font-size:0.75rem; color:#94a3b8;">Overcast ➔</div>
+                  <div class="tree-node-interactive" data-node="overcast" style="background:rgba(16,185,129,0.15); border:1px solid #10b981; border-radius:6px; padding:0.25rem 0.5rem; cursor:pointer; font-size:0.8rem; color:#10b981; font-weight:700; margin-top:0.25rem;">
+                    [YES (100%)]
+                  </div>
+                  <div style="font-size:0.7rem; color:#10b981; margin-top:0.2rem;">บริสุทธิ์สมบูรณ์</div>
+                </div>
+                <div style="text-align:center; flex:1;">
+                  <div style="font-size:0.75rem; color:#94a3b8;">Rain ➔</div>
+                  <div class="tree-node-interactive" data-node="rain" style="background:#1e293b; border:1px solid #334155; border-radius:6px; padding:0.25rem 0.5rem; cursor:pointer; font-size:0.8rem; margin-top:0.25rem;">
+                    [Wind]
+                  </div>
+                  <div style="font-size:0.7rem; color:#38bdf8; margin-top:0.2rem;">Strong: No / Weak: Yes</div>
+                </div>
+              </div>
+            </div>
+            <div id="t3-tree-node-detail" style="font-size:0.8rem; color:#38bdf8; margin-top:0.4rem; min-height:2.4rem; background:rgba(56,189,248,0.06); padding:0.4rem 0.6rem; border-radius:4px; border:1px solid rgba(56,189,248,0.2);">
+              คลิกที่โหนดใดๆ บนต้นไม้เพื่อดูรายละเอียดการคำนวณและข้อมูลย่อย
+            </div>
+          </div>
+
+          <!-- Interactive Threshold Slider -->
+          <div style="margin-top:0.5rem; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.75rem;">
+            <div class="card-title" style="font-size:0.95rem;">การหาจุดตัดคุณลักษณะค่าต่อเนื่อง (Continuous Threshold)</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin:0.4rem 0;">
+              <span>จุดตัดอุณหภูมิที่เลือก: <strong id="t3-thresh-val" style="color:#38bdf8;">54°C</strong></span>
+            </div>
+            <input type="range" id="t3-threshold-slider" min="40" max="90" value="54" step="1" style="width:100%;">
+            <div id="t3-thresh-eval" style="font-size:0.8rem; color:#94a3b8; margin-top:0.35rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overfitting & Pruning Simulator Card -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📉 การจำลอง Overfitting และการตัดแต่งกิ่งต้นไม้ (Reduced-Error Pruning)</div>
+            <div class="card-subtitle">เมื่อต้นไม้ขยายขนาดลึกขึ้น ความแม่นยำบนชุดฝึกจะเพิ่มขึ้น แต่บนชุดทดสอบ Validation จะตกลง</div>
+          </div>
+          <button class="btn btn-primary" id="t3-btn-prune">ตัดแต่งกิ่ง (Prune Subtree)</button>
+        </div>
+        <div class="canvas-container" style="height:220px;">
+          <canvas id="t3-overfit-canvas" width="800" height="220"></canvas>
+        </div>
+        <div id="t3-prune-status" style="font-size:0.85rem; margin-top:0.5rem;"></div>
+      </div>
+
+      <!-- Self Quiz Container -->
+      <div id="t3-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: K-NEAREST NEIGHBOR (K-NN)
+         ========================================== -->
+    <section id="tab-knn" class="tab-content">
+      <div class="intro-banner">
+        <h2>📍 บทที่ 4: k-Nearest Neighbor (k-NN) & Distance Metrics</h2>
+        <p>คลิกบนผืนผ้าใบ 2 มิติเพื่อวางจุดทดสอบ และดูการค้นหาเพื่อนบ้านใกล้ที่สุดจำนวน k จุด สลับเกณฑ์วัดระยะทาง Euclidean vs Manhattan พร้อมระบบลดขนาดข้อมูลด้วย CNN</p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- 2D Interactive Canvas -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">ผืนผ้าใบจำแนกประเภท 2D (คลิกเพื่อทดสอบ)</div>
+              <div class="card-subtitle">วงกลมแดง = Class A | สี่เหลี่ยมฟ้า = Class B | จุดเขียว = จุดทดสอบ (Query)</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-danger" id="t4-btn-clear">ล้างจุด</button>
+              <button class="btn" id="t4-btn-reset">รีเซ็ตจุดเริ่มต้น</button>
+            </div>
+          </div>
+
+          <div class="canvas-container" style="height:360px;">
+            <canvas id="t4-knn-canvas" width="480" height="360"></canvas>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div style="display:flex; gap:1rem; font-size:0.85rem;">
+              <label><input type="radio" name="t4-click-mode" value="query" checked> ย้ายจุดทดสอบ</label>
+              <label><input type="radio" name="t4-click-mode" value="add_a"> เพิ่ม Class A</label>
+              <label><input type="radio" name="t4-click-mode" value="add_b"> เพิ่ม Class B</label>
+            </div>
+            <button class="btn btn-success" id="t4-btn-cnn">ลดขนาดข้อมูลด้วย CNN (Hart)</button>
+          </div>
+          <div id="t4-cnn-status" style="font-size:0.8rem; margin-top:0.25rem;"></div>
+        </div>
+
+        <!-- Controls & Voting Stats -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">ผลการทำนายและการตั้งค่าโมเดล</div>
+              <div class="card-subtitle">วิเคราะห์เสียงข้างมาก (Majority Vote) และน้ำหนักระยะทาง</div>
+            </div>
+          </div>
+
+          <div class="grid-2col-even">
+            <div class="form-group">
+              <label>ประเภทงาน (Task):</label>
+              <select id="t4-task-select">
+                <option value="classification">Classification (การจำแนกประเภท)</option>
+                <option value="regression">Regression (การทำนายค่าต่อเนื่อง)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ระบบถ่วงน้ำหนักระยะทาง (Weighting):</label>
+              <select id="t4-weight-toggle">
+                <option value="equal">Standard Majority (น้ำหนักเท่ากันทุกจุด)</option>
+                <option value="distance">Distance-Weighted (w = 1 / d²)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ค่า k (จำนวนเพื่อนบ้านใกล้ที่สุด): <strong id="t4-k-val" style="color:#38bdf8;">3</strong></label>
+            <input type="range" id="t4-k-slider" min="1" max="11" step="2" value="3">
+            <div style="font-size:0.75rem; color:#94a3b8;">(แนะนำให้ใช้เลขคี่เสมอสำหรับปัญหา 2 คลาส เพื่อป้องกันคะแนนเสียงเสมอ)</div>
+          </div>
+
+          <div class="form-group">
+            <label>เกณฑ์วัดระยะทาง (Distance Metric):</label>
+            <select id="t4-metric-select">
+              <option value="euclidean">Euclidean Distance (L₂ Norm: วงกลมเส้นตรง)</option>
+              <option value="manhattan">Manhattan Distance (L₁ Norm: รูปสี่เหลี่ยมข้าวหลามตัด Diamond)</option>
+            </select>
+          </div>
+
+          <div id="t4-vote-stats"></div>
+
+          <div id="t4-vote-result" style="background:#090d16; border:1px solid #334155; border-radius:6px; padding:0.85rem; text-align:center; font-size:1.05rem; margin:0.75rem 0;">
+            กำลังคำนวณ...
+          </div>
+
+          <div class="cheat-sheet-card">
+            <div class="cheat-sheet-header">⚡ สรุปหัวข้อสำคัญ k-NN ออกสอบบ่อย</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.6;">
+              • <strong>Lazy Learning:</strong> ไม่สร้างโมเดลตอน Train เก็บข้อมูลไว้เฉยๆ ทำให้ตอน Query ต้องคำนวณระยะทางกับทุกจุด (ช้าตอน Inference)<br>
+              • <strong>Curse of Dimensionality:</strong> มิติสูงขึ้น ข้อมูลจะกระจายตัวเบาบาง ระยะทางระหว่างจุดแทบไม่ต่างกัน ต้องทำ Feature Selection หรือ Normalization ข้อมูลก่อนเสมอ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Quiz Container -->
+      <div id="t4-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 5: ARTIFICIAL NEURAL NETWORKS (ANN)
+         ========================================== -->
+    <section id="tab-ann" class="tab-content">
+      <div class="intro-banner">
+        <h2>⚡ บทที่ 5: Artificial Neural Networks & Backpropagation</h2>
+        <p>จำลองการฝึกสอนเพอร์เซปตรอนจำแนกข้อมูลเชิงเส้น (AND, OR) เปรียบเทียบกับปัญหา XOR พร้อมสถาปัตยกรรม 2 ชั้น และคำนวณขั้นตอน Backpropagation ครบทั้ง Output และ Hidden Layer</p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- 2D Perceptron Boundary Trainer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">การฝึกสอนเพอร์เซปตรอน 2D (Decision Boundary Line)</div>
+              <div class="card-subtitle">จุดเขียว = +1 | สี่เหลี่ยมแดง = -1 | เส้นฟ้า = เส้นแบ่งไฮเปอร์เพลน</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="t5-btn-step">ฝึก 1 ก้าว</button>
+              <button class="btn btn-success" id="t5-btn-run">ฝึกสอนอัตโนมัติ</button>
+              <button class="btn" id="t5-btn-reset">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="canvas-container" style="height:280px;">
+            <canvas id="t5-perceptron-canvas" width="480" height="280"></canvas>
+          </div>
+
+          <div class="grid-2col-even">
+            <div class="form-group">
+              <label>เลือกปัญหาตรรกะ:</label>
+              <select id="t5-problem-select">
+                <option value="AND">AND Problem (เชิงเส้น - แก้ได้)</option>
+                <option value="OR">OR Problem (เชิงเส้น - แก้ได้)</option>
+                <option value="XOR">XOR Problem (ไม่เชิงเส้น - แก้ไม่ได้!)</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:center; font-size:0.85rem;">
+              <span>Epoch: <strong id="t5-epoch-val">0</strong> | จุดผิดพลาด: <strong id="t5-error-val" style="color:#ef4444;">0</strong></span>
+              <div id="t5-train-status" style="margin-top:0.25rem;"></div>
+            </div>
+          </div>
+
+          <div class="math-box" style="font-size:0.85rem;">
+            สมการเส้นแบ่ง: (<span id="t5-w1-val">0.000</span>)·x₁ + (<span id="t5-w2-val">0.000</span>)·x₂ + (<span id="t5-bias-val">0.000</span>) = 0
+          </div>
+
+          <!-- XOR Multilayer Explanation Trigger -->
+          <div style="margin-top:0.75rem;">
+            <button class="btn btn-primary" id="t5-xor-help-btn" style="width:100%;">💡 ดูวิธีแก้ปัญหา XOR ด้วย Multilayer Perceptron (2-2-1)</button>
+            <div id="t5-xor-multilayer-box" style="margin-top:0.5rem; display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Backprop Error Calculator & Activation Function -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">เครื่องคิดเลข Backpropagation (Output & Hidden Layer)</div>
+              <div class="card-subtitle">คำนวณ Error Term δ และการอัปเดตน้ำหนักตามสไลด์ที่ 44-48</div>
+            </div>
+          </div>
+
+          <div class="grid-3col">
+            <div class="form-group">
+              <label>Output ปัจจุบัน (o_k):</label>
+              <input type="number" id="t5-bp-ok" value="0.2" step="0.05" min="0" max="1">
+            </div>
+            <div class="form-group">
+              <label>Target จริง (t_k):</label>
+              <input type="number" id="t5-bp-tk" value="1.0" step="0.1">
+            </div>
+            <div class="form-group">
+              <label>Learning Rate (η):</label>
+              <input type="number" id="t5-bp-lr" value="0.1" step="0.05">
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="t5-bp-calc-btn">คำนวณ Error Term & การปรับน้ำหนัก</button>
+          <div id="t5-bp-result" style="margin-top:0.75rem;"></div>
+
+          <!-- Activation Function Graph -->
+          <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:0.75rem; margin-top:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <span class="card-title" style="font-size:0.95rem;">ฟังก์ชันกระตุ้น (Activation Function):</span>
+              <select id="t5-act-type">
+                <option value="sigmoid">Sigmoid Function σ(y)</option>
+                <option value="step">Step Function (ขั้นบันได)</option>
+                <option value="linear">Linear Function (เชิงเส้น)</option>
+              </select>
+            </div>
+            <div class="canvas-container" style="height:120px;">
+              <canvas id="t5-act-canvas" width="480" height="120"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Quiz Container -->
+      <div id="t5-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 6: CLUSTERING (K-MEANS, SOM, GMM)
+         ========================================== -->
+    <section id="tab-clustering" class="tab-content">
+      <div class="intro-banner">
+        <h2>🔮 บทที่ 6: Clustering (K-Means, SOM & GMM)</h2>
+        <p>จำลองการจัดกลุ่มข้อมูลแบบไม่มีผู้สอน (Unsupervised Learning) ด้วย K-Means โครงข่ายประสาทจัดระเบียบตัวเอง (SOM) และแบบจำลองเกาส์เซียนผสม (GMM/EM)</p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Interactive K-Means 2D Canvas -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">K-Means 2D Interactive Simulator</div>
+              <div class="card-subtitle">จุดกากบาท = Centroid ศูนย์กลางกลุ่ม | จุดกลม = ข้อมูล</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="t6-btn-step">Step ต่อไป</button>
+              <button class="btn btn-success" id="t6-btn-run">Auto Run</button>
+              <button class="btn" id="t6-btn-regen">สุ่มจุดใหม่</button>
+            </div>
+          </div>
+
+          <div class="canvas-container" style="height:340px;">
+            <canvas id="t6-kmeans-canvas" width="480" height="340"></canvas>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <label>จำนวนกลุ่ม (K):</label>
+              <select id="t6-k-select">
+                <option value="2">K = 2</option>
+                <option value="3" selected>K = 3</option>
+                <option value="4">K = 4</option>
+                <option value="5">K = 5</option>
+              </select>
+            </div>
+            <div>รอบที่ (Iteration): <strong id="t6-iter-val" style="color:#38bdf8;">0</strong></div>
+            <div>ค่าความคลาดเคลื่อน SSE: <strong id="t6-sse-val" style="color:#f59e0b;">0.0</strong></div>
+          </div>
+        </div>
+
+        <!-- SOM Elastic Grid Simulator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Self-Organizing Map (SOM) ตารางกริดยืดหยุ่น</div>
+              <div class="card-subtitle">แสดงการดึงดูดโหนดเพื่อนบ้าน (Neighborhood) สู่กลุ่มข้อมูลและรัศมีที่หดตัว</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="t6-btn-som-step">กระตุ้น 1 Epoch</button>
+              <button class="btn btn-danger" id="t6-btn-som-reset">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="canvas-container" style="height:240px;">
+            <canvas id="t6-som-canvas" width="480" height="240"></canvas>
+          </div>
+
+          <div style="font-size:0.85rem; margin-top:0.35rem;">
+            Epoch: <strong id="t6-som-epoch" style="color:#a855f7;">0</strong>
+          </div>
+
+          <div class="callout" style="margin-top:0.75rem;">
+            <strong>กลไกของ Kohonen SOM:</strong>
+            <br>1. ค้นหา Best Matching Unit (BMU) คือโหนดที่มีเวกเตอร์น้ำหนักใกล้จุดข้อมูลมากที่สุด
+            <br>2. ปรับน้ำหนักของ BMU และโหนดเพื่อนบ้านรอบรัศมี \(\sigma(t)\) ให้ขยับเข้าหาข้อมูล
+            <br>3. รัศมีเพื่อนบ้านและอัตราการเรียนรู้จะค่อยๆ หดตัวลงตามเวลา (Decay)
+          </div>
+        </div>
+      </div>
+
+      <!-- K-Means Hand Calculation Exam Prep Box -->
+      <div id="t6-handcalc-box" style="margin-top:1.5rem;"></div>
+
+      <!-- GMM and EM Explanation Box -->
+      <div id="t6-gmm-box" style="margin-top:1.5rem;"></div>
+
+      <!-- Self Quiz Container -->
+      <div id="t6-quiz-container" style="margin-top:1.5rem;"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>Machine Learning Interactive Learning Hub | พัฒนาขึ้นเพื่อส่งเสริมความเข้าใจในบทเรียนและการเตรียมตัวสอบ</div>
+    <div style="margin-top:0.35rem; font-size:0.75rem; color:#64748b;">เนื้อหาครอบคลุมตามสไลด์การสอนทั้ง 6 บทเรียนวิชา Machine Learning พร้อมแบบทดสอบวัดความเข้าใจและเฉลยละเอียด</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/tab1_intro.js"></script>
+  <script src="js/tab2_concept.js"></script>
+  <script src="js/tab3_tree.js"></script>
+  <script src="js/tab4_knn.js"></script>
+  <script src="js/tab5_ann.js"></script>
+  <script src="js/tab6_clustering.js"></script>
+
+</body>
+</html>

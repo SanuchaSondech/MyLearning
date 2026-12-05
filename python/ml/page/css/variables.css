@@ -1,0 +1,105 @@
+/*
+  =======================================================
+  CURVEQZ — สีทั้งหมดของเว็บ
+  =======================================================
+  ชื่อตัวแปรบอก "หน้าที่" ไม่ใช่ชื่อสี เพราะธีมมืดใช้ชื่อเดียวกันแต่ค่าต่างกัน
+  เช่น --surface ในธีมสว่างคือขาว ในธีมมืดคือน้ำตาลเกือบดำ
+
+  จะเพิ่มสีใหม่: ใส่ทั้งใน :root (สว่าง) และ [data-theme="dark"] (มืด)
+  ธีมถูกตั้งที่ <html data-theme="..."> โดย js/theme.js
+
+  NOTE: ไฟล์นี้ต้อง link เป็นไฟล์แรกสุด เพราะไฟล์อื่นเรียกใช้ตัวแปรจากตรงนี้
+  =======================================================
+*/
+
+/* ---------- ธีมสว่าง (ค่าเริ่มต้น) ---------- */
+:root {
+  color-scheme: light;
+
+  /* พื้นหลัง */
+  --surface:        #FFFFFF;   /* พื้นหลักของหน้า */
+  --surface-subtle: #FAF7F2;   /* พื้นอ่อน: หัวตาราง, กล่อง quote */
+  --surface-warm:   #F8F3EE;   /* พื้นอุ่น: หัวกล่องกราฟ, ป้าย tag */
+  --surface-linen:  #F3ECE5;
+
+  /* ตัวอักษร */
+  --text-strong: #3E281C;      /* หัวข้อ, ตัวเน้น */
+  --text:        #563E32;      /* เนื้อหาทั่วไป */
+  --text-medium: #7A5B49;
+  --text-muted:  #836A5B;      /* คำอธิบายรอง (เข้มพอให้ผ่าน WCAG AA 4.5:1) */
+
+  /* เส้นแบ่ง */
+  --line:       #DECFC3;
+  --line-light: #EFE7DF;
+
+  /* สีเน้น (เขียว) */
+  --accent:        #3A694A;
+  --accent-soft:   #5A8567;
+  --accent-tint:   #EAF2EC;    /* พื้นป้ายสีเขียว */
+  --accent-border: #C2D9C9;
+
+  /* สถานะความเสี่ยงในตารางวัตถุดิบ */
+  --risk-high: #A34E36;
+  --risk-med:  #8C6A38;
+
+  /* สีรองของข้อมูล: เส้นสต็อกสำรอง, พีคเย็น, ปัจจัยวันหยุด */
+  --data-warm: #7A5B49;
+
+  /* ปุ่มเมนูที่เลือกอยู่ในตารางวัตถุดิบ */
+  --tab-active-bg:     #3E281C;
+  --tab-active-text:   #FFFFFF;
+  --tab-active-border: #3E281C;
+
+  /* กราฟ */
+  --chart-baseline:     #DECFC3;
+  --chart-band-opacity: 0.06;
+
+  /* รูปทีม (1 = ไม่ปรับ) */
+  --photo-brightness: 1;
+
+  --shadow-header: rgba(62, 40, 28, 0.04);
+}
+
+/* ---------- ธีมมืด (ตามหลัก Material Design 3) ----------
+   ค่าสีคำนวณจาก tonal palette ของ Material 3 (เลข T = tone 0 ดำ – 100 ขาว)
+   - พื้นหลังใช้เทาไม่ใช่ดำสนิท และกล่องที่ซ้อนขึ้นมาจะสว่างขึ้นทีละขั้น
+   - ตัวอักษรมี 2 ระดับหลัก: onSurface (T90) และ onSurfaceVariant (T80)
+     หัวข้อกับเนื้อหาใช้สีเดียวกัน แยกกันด้วยขนาดและความหนา
+   - สีเน้นใช้ tone 80 ของสีเขียวแบรนด์ (ธีมสว่างใช้ tone 40 = #3A694A) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface:        #131313;   /* surface               N6  */
+  --surface-subtle: #1B1B1B;   /* surfaceContainerLow   N10 */
+  --surface-warm:   #1F1F1F;   /* surfaceContainer      N12 */
+  --surface-linen:  #2A2A2A;   /* surfaceContainerHigh  N17 */
+
+  --text-strong: #E2E2E2;      /* onSurface             N90 */
+  --text:        #E2E2E2;      /* onSurface             N90 */
+  --text-medium: #C6C6C6;      /* onSurfaceVariant      N80 */
+  --text-muted:  #C6C6C6;      /* onSurfaceVariant      N80 */
+
+  --line:       #474747;       /* outlineVariant        N30 */
+  --line-light: #353535;       /* surfaceContainerHighest N22 */
+
+  --accent:        #95D5A7;    /* primary               P80 */
+  --accent-soft:   #7AB98D;    /*                       P70 */
+  --accent-tint:   #00391D;    /*                       P20 */
+  --accent-border: #10512F;    /* primaryContainer      P30 */
+
+  --risk-high: #FFB5A0;        /* tone 80 ของสีส้มแดง (แบบเดียวกับ error ของ M3) */
+  --risk-med:  #F8BC63;        /* tone 80 ของสีเหลืองอำพัน */
+
+  --data-warm: #C4A27E;
+
+  --tab-active-bg:     #10512F; /* primaryContainer   P30 */
+  --tab-active-text:   #B0F1C2; /* onPrimaryContainer P90 */
+  --tab-active-border: #10512F;
+
+  --chart-baseline:     #5E5E5E; /* N40 */
+  --chart-band-opacity: 0.12;
+
+  --photo-brightness: 0.9;
+
+  --shadow-header: rgba(0, 0, 0, 0.4);
+}

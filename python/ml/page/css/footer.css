@@ -1,0 +1,54 @@
+/* =======================================================
+   FOOTER
+   ======================================================= */
+
+footer {
+  padding: 26px 0 56px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+}
+
+.footer-logo {
+  height: 50px;
+  color: var(--text-strong);
+  opacity: 0.85;
+}
+
+.footer-link {
+  text-decoration: underline;
+  color: var(--text-strong);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-sub {
+  color: var(--text-muted);
+}
+
+/* GitHub icon — ใช้ SVG เป็น mask เพื่อเปลี่ยนสีด้วย background-color ได้ */
+.icon-github {
+  display: inline-block;
+  width: 58px;
+  height: 58px;
+  background-color: var(--text-strong);
+  -webkit-mask: url('../assets/icons/github.svg') no-repeat center / contain;
+  mask: url('../assets/icons/github.svg') no-repeat center / contain;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.github-link:hover .icon-github {
+  background-color: var(--accent);
+  transform: scale(1.1);
+}

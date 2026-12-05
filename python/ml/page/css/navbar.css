@@ -1,0 +1,135 @@
+/* =======================================================
+   NAVBAR — Header, Brand, Nav Links
+   ======================================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--surface);
+  width: 100%;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 1px 3px var(--shadow-header);
+}
+
+.navbar {
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--text-strong);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.navbar-brand:hover {
+  color: var(--accent);
+}
+
+/* โลโก้เป็น mask สีตาม currentColor -> เปลี่ยนสีตามธีมและตอน hover เอง */
+.logo-mark {
+  display: inline-block;
+  aspect-ratio: 376 / 247;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/brand/logo.png') no-repeat center / contain;
+  mask: url('../assets/brand/logo.png') no-repeat center / contain;
+}
+
+.brand-logo {
+  height: 24px;
+  transition: transform 0.18s ease;
+}
+
+.navbar-brand:hover .brand-logo {
+  transform: scale(1.08);
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.18s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- ปุ่มสลับธีม ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background-color: var(--accent-tint);
+}
+
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---------- เมนูของ section ที่กำลังอ่าน (ตั้งค่าใน js/main.js) ---------- */
+.nav-link.is-active {
+  color: var(--accent);
+}
+
+.nav-link.is-active::after {
+  width: 100%;
+}
+
